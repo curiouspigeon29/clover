@@ -4,7 +4,7 @@
 
 <h1 align="center">Clover</h1>
 
-<p align="center">Isolated Chrome profiles.<br>Each profile is its own Chrome copy — cookies and logins never mix.</p>
+<p align="center">Isolated Chrome profiles.</p>
 
 ## Setup
 
