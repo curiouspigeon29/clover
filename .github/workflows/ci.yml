@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+defaults:
+  run:
+    working-directory: builds/macos/code
+
 jobs:
   check:
     runs-on: macos-latest
@@ -17,6 +21,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+          cache-dependency-path: builds/macos/code/pnpm-lock.yaml
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy

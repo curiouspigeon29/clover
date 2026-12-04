@@ -1,25 +1,14 @@
 logs
 *.log
-npm-debug.log*
-pnpm-debug.log*
+.DS_Store
+.idea
+*.local
 
 node_modules
 dist
 dist-ssr
-*.local
 
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-src-tauri/target
-src-tauri/gen
-
-builds/macos/*
-!builds/macos/.gitkeep
+builds/macos/code/src-tauri/target
+builds/macos/code/src-tauri/gen
+builds/macos/*.app
+builds/macos/*.dmg
