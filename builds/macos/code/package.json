@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "A macOS launcher for isolated Chrome profiles",
+  "description": "Isolated Chrome profiles",
   "license": "MIT",
   "packageManager": "pnpm@10.20.0",
   "engines": {
@@ -19,8 +19,11 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
-    "build:mac": "tauri build --target aarch64-apple-darwin && sh scripts/copy-macos-build.sh aarch64-apple-darwin",
-    "build:mac-intel": "tauri build --target x86_64-apple-darwin && sh scripts/copy-macos-build.sh x86_64-apple-darwin"
+    "build:desktop": "tauri build && sh scripts/copy-build.sh",
+    "build:mac": "tauri build --target aarch64-apple-darwin && sh scripts/copy-build.sh",
+    "build:mac-intel": "tauri build --target x86_64-apple-darwin && sh scripts/copy-build.sh",
+    "build:win": "tauri build --target x86_64-pc-windows-msvc && sh scripts/copy-build.sh",
+    "build:linux": "tauri build --target x86_64-unknown-linux-gnu && sh scripts/copy-build.sh"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

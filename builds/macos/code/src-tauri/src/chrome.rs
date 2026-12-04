@@ -61,6 +61,20 @@ pub fn candidate_chrome_binaries() -> Vec<PathBuf> {
         }
     }
 
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
+    {
+        for binary in [
+            "/usr/bin/google-chrome-stable",
+            "/usr/bin/google-chrome",
+            "/usr/bin/chromium-browser",
+            "/usr/bin/chromium",
+            "/usr/bin/brave-browser",
+            "/snap/bin/chromium",
+        ] {
+            paths.push(PathBuf::from(binary));
+        }
+    }
+
     paths
 }
 

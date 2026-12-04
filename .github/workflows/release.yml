@@ -1,0 +1,113 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: builds/macos/code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: builds/macos/code/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pnpm install
+      - run: pnpm build:desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            builds/macos/*.dmg
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: builds/windows/code
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: builds/windows/code/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pnpm install
+      - run: pnpm build:desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            builds/windows/*.exe
+            builds/windows/*.msi
+
+  linux:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: builds/linux/code
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: builds/linux/code/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pnpm install
+      - run: pnpm build:desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            builds/linux/*.deb
+            builds/linux/*.AppImage
+
+  publish:
+    needs: [macos, windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          name: Clover 0.1.0
+          files: dist/**/*
+          fail_on_unmatched_files: false
+          body: |
+            Clover 0.1.0
+
+            - macOS: `.dmg` (Apple silicon)
+            - Windows: NSIS `.exe`
+            - Linux: `.deb` and `.AppImage`
+
+            If the OS blocks an unsigned build, allow it in system settings.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

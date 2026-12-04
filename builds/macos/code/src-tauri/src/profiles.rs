@@ -75,9 +75,13 @@ pub fn clover_root_from_home(home: &Path) -> PathBuf {
     {
         return home.join("AppData").join("Roaming").join("Clover");
     }
-    #[cfg(not(target_os = "windows"))]
+    #[cfg(target_os = "macos")]
     {
-        home.join("Library/Application Support/Clover")
+        return home.join("Library/Application Support/Clover");
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    {
+        home.join(".config").join("Clover")
     }
 }
 
@@ -470,7 +474,10 @@ pub fn reveal_root(root: &Path) -> Result<(), AppError> {
     }
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
-        let _ = root;
+        std::process::Command::new("xdg-open")
+            .arg(root)
+            .status()
+            .map_err(|err| AppError::Io(err.to_string()))?;
     }
     Ok(())
 }

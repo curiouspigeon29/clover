@@ -8,7 +8,12 @@ node_modules
 dist
 dist-ssr
 
-builds/macos/code/src-tauri/target
-builds/macos/code/src-tauri/gen
+builds/*/code/src-tauri/target
+builds/*/code/src-tauri/gen
 builds/macos/*.app
 builds/macos/*.dmg
+builds/windows/*.exe
+builds/windows/*.msi
+builds/linux/*.deb
+builds/linux/*.rpm
+builds/linux/*.AppImage

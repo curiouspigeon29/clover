@@ -35,7 +35,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["app", "dmg"],
+    "targets": ["app", "dmg", "nsis", "deb", "appimage"],
     "macOS": {
       "minimumSystemVersion": "12.0"
     },
