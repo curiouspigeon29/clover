@@ -16,7 +16,7 @@ copy_bundles() {
     -name "*.msi" -o \
     -name "*.deb" -o \
     -name "*.rpm" -o \
-    -name "*.AppImage" \
+    -name "Clover*.AppImage" \
   \) -exec cp {} "$out/" \;
 }
 
